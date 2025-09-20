@@ -1,4 +1,4 @@
-chrome.runtime.onInstalled.addListener(() => {
+chrome.runtime.onInstalled.addListener(() => {    
     chrome.contextMenus.create({
       id: "downloadArticle",
       title: "📥 Download Article as PDF",
@@ -11,4 +11,6 @@ chrome.runtime.onInstalled.addListener(() => {
       chrome.action.openPopup();
     }
   });
+
+
   

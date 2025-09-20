@@ -12,6 +12,7 @@ function getArticleData() {
   chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     if (msg.action === "getArticleData") {
       sendResponse(getArticleData());
+      return true;
     }
   });
   

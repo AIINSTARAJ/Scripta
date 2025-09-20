@@ -2,23 +2,32 @@ document.addEventListener("DOMContentLoaded", () => {
     const downloadBtn = document.getElementById("downloadBtn");
   
     // Request article data from the content script
-    chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
-      chrome.tabs.sendMessage(tabs[0].id, { action: "getArticleData" }, (data) => {
-        if (chrome.runtime.lastError) {
-          console.error("Error fetching article data:", chrome.runtime.lastError);
-          return;
-        }
-  
-        if (data) {
-          document.getElementById("title").innerText = data.title;
-          document.getElementById("author").innerText = data.author;
-          document.getElementById("date").innerText = data.date;
-          document.getElementById("readtime").innerText = data.readTime;
-  
-          downloadBtn.dataset.article = JSON.stringify(data);
-        }
+    chrome.tabs.query({ active: true, currentWindow: true }, ([tab]) => {
+        chrome.scripting.executeScript(
+          {
+            target: { tabId: tab.id },
+            files: ["Scripts/core.js"],
+          },
+          () => {
+            chrome.tabs.sendMessage(tab.id, { action: "getArticleData" }, (data) => {
+              if (chrome.runtime.lastError) {
+                console.error("Messaging error:", chrome.runtime.lastError.message);
+                return;
+              }
+      
+              if (data) {
+                document.getElementById("title").innerText = data.title;
+                document.getElementById("author").innerText = data.author;
+                document.getElementById("date").innerText = data.date;
+                document.getElementById("readtime").innerText = data.readTime;
+      
+                downloadBtn.dataset.article = JSON.stringify(data);
+              }
+            });
+          }
+        );
       });
-    });
+      
   
     // Handle download
     downloadBtn.addEventListener("click", () => {

@@ -3,37 +3,50 @@
     "name": "Scripta",
     "description": "Convert Medium articles into personal-use PDFs.",
     "version": "1.0",
-
     "permissions": [
-      "contextMenus",
-      "scripting",
-      "activeTab",
-      "storage"
+        "contextMenus",
+        "scripting",
+        "activeTab",
+        "storage"
     ],
+
+    "host_permissions": [
+        "*://medium.com/*",
+        "*://*.medium.com/*",
+        "*://*.towardsdatascience.com/*",
+        "*://*.uxdesign.cc/*",
+        "*://*/*"
+    ],
+
 
     "background": {
-      "service_worker": "Scripts/background.js"
+        "service_worker": "Scripts/background.js"
     },
-
     "action": {
-      "default_popup": "Index/index.html",
-      "default_icon": {
-        "128": "img/icon.png"
+        "default_popup": "Index/index.html",
+        "default_icon": {
+            "128": "Img/icon.png"
         }
     },
-
     "content_scripts": [
-      {
-        "matches": ["*://medium.com/*", "*://*.medium.com/*"],
-        "js": ["Scripts/core.js"]
-      }
+        {
+            "matches": [
+                "*://medium.com/*",
+                "*://*.medium.com/*"
+            ],
+            "js": [
+                "Scripts/core.js"
+            ]
+        }
     ],
-
     "web_accessible_resources": [
-      {
-        "resources": ["img/*.png"],
-        "matches": ["<all_urls>"]
-      }
+        {
+            "resources": [
+                "img/*.png"
+            ],
+            "matches": [
+                "<all_urls>"
+            ]
+        }
     ]
 }
-  
