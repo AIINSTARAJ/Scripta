@@ -12,7 +12,7 @@
     ],
 
     "background": {
-      "service_worker": "background.js"
+      "service_worker": "Scripts/background.js"
     },
 
     "action": {
@@ -25,7 +25,7 @@
     "content_scripts": [
       {
         "matches": ["*://medium.com/*", "*://*.medium.com/*"],
-        "js": ["core.js"]
+        "js": ["Scripts/core.js"]
       }
     ],
 

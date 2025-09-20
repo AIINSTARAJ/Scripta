@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Medium PDF</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <header>
+    <img src="../img/logo.png" alt="Logo" class="logo" />
+    <h1>Medium PDF Converter</h1>
+  </header>
+
+  <main>
+    <div class="meta">
+      <h2 id="title">Loading...</h2>
+      <p><b>Author:</b> <span id="author"></span></p>
+      <p><b>Date:</b> <span id="date"></span></p>
+      <p><b>Read time:</b> <span id="readtime"></span></p>
+    </div>
+
+    <button id="downloadBtn">Download as PDF</button>
+  </main>
+
+  <footer>
+    <p>⚖️ For personal use only. Legal & Safe.</p>
+  </footer>
+
+    <script src="../libs/html2pdf.bundle.min.js"></script>
+
+    <!-- Fallback to CDN if local fails -->
+    <script>
+    if (typeof html2pdf === "undefined") {
+        var script = document.createElement("script");
+        script.src = "https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js";
+        document.head.appendChild(script);
+    }
+    </script>
+
+
+    <script src="index.js"></script>
+
+</body>
+</html>
